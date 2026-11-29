@@ -3,6 +3,8 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
+use Override;
 
 class ImpactStory extends Model
 {
@@ -20,4 +22,28 @@ class ImpactStory extends Model
         'coming_date' => "date",
         'is_visible' => 'boolean'
     ];
+
+    #[Override]
+    protected static function booted() : void
+    {
+        static::updated(function (ImpactStory $story) {
+            if (! $story->wasChanged('image')) {
+                return;
+            }
+
+            $oldImage = $story->getOriginal('image');
+
+            if ($oldImage &&
+                $oldImage !== $story->image
+            ) {
+                Storage::disk('public')->delete($oldImage);
+            }
+        });
+
+        static::deleted(function (ImpactStory $story) {
+            if ($story->image) {
+                Storage::disk('public')->delete($story->image);
+            }
+        });
+    }
 }

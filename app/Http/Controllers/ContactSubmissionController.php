@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\ContactSubmissionReceived;
 use App\Models\ContactSubmission;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Validator;
 
 class ContactSubmissionController extends Controller
@@ -89,9 +91,13 @@ class ContactSubmissionController extends Controller
         'last_name' => $validated['last_name'],
         'email' => $validated['email'],
         'subject' => $subject,
+        'custom_subject' => $validated['custom_subject'] ?? null,
         'message' => $validated['message'],
         'status' => 'new',
     ]);
+
+    Mail::to(config('mail.contact.to'))
+        ->send(new ContactSubmissionReceived($submission));
 
     return response()->json([
         'success' => true,

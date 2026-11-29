@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 use Override;
 
 class ExperienceImage extends Model
@@ -40,6 +41,27 @@ class ExperienceImage extends Model
                 ->update([
                     'is_cover' => false,
                 ]);
+        });
+
+        static::updated(function (ExperienceImage $image) {
+            if (! $image->wasChanged('image')) {
+                return;
+            }
+
+            $oldImage = $image->getOriginal('image');
+
+            if (
+                $oldImage &&
+                $oldImage !== $image->image
+            ) {
+                Storage::disk('public')->delete($oldImage);
+            }
+        });
+
+        static::deleted(function (ExperienceImage $image) {
+            if ($image->image) {
+                Storage::disk('public')->delete($image->image);
+            }
         });
     }
 

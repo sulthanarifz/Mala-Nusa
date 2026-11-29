@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('title');
             $table->string('slug')->unique();
 
-            $table->text('short-description');
+            $table->text('short_description');
             $table->longText('description');
 
             $table->string('duration');

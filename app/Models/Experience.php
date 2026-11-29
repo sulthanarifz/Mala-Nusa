@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 use Override;
 
 class Experience extends Model
@@ -59,6 +60,22 @@ class Experience extends Model
 
     public function coverImage() {
         return $this->hasOne(ExperienceImage::class)->where('is_cover', true);
+    }
+
+    #[Override]
+    protected static function booted(): void
+    {
+        static::deleting(function (Experience $experience) {
+            $images = $experience->image()
+                ->pluck('image')
+                ->filter()
+                ->all();
+
+            if (! empty($images)) {
+                Storage::disk('public')->delete($images);
+            }
+            
+        });
     }
 
 }
