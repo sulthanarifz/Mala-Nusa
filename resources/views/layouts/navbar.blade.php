@@ -22,7 +22,8 @@
             data-always-green={{ $alwaysGreen ? 'true' : 'false' }}
             data-logo-white="{{ asset('images/logo-white.png') }}"
             data-logo-green="{{ asset('images/logo-green.png') }}"
-            alt="Mala Nusa"/>
+            alt="Mala Nusa"
+            fetchpriority="high"/>
         </picture>
     </a>
 
@@ -33,7 +34,7 @@
         <a href="{{ route('explore') }}" class="{{ request()->routeIs('explore*') ? 'active' : '' }}">Explore</a>
         <a href="{{ route('impact') }}" class="{{ request()->routeIs('impact') ? 'active' : '' }}">Impact</a>
         <a href="{{ route('contact') }}" class="{{ request()->routeIs('contact') ? 'active' : '' }}">Contact</a>
-        <a href="" class="book-btn">Book Now</a>
+        <button href="#" class="book-btn" data-whatsapp-type="book">Book Now</button>
     </ul>
 
 

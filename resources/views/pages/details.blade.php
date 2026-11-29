@@ -17,12 +17,34 @@
       
       <!-- Track Slides -->
       <div class="slider-track" id="sliderTrack">
-        @foreach ( $experience->image as $image )
-        <div class="slide">
-          <img src="{{ Storage::url($image->image) }}" alt="{{ $image->alt_text }}">
-        </div>
-        @endforeach
+        @if ($experience->image->isNotEmpty())
+          
+          @foreach ( $experience->image as $image )
+          <div class="slide">
+            <img src="{{ Storage::url($image->image) }}" alt="{{ $image->alt_text }}">
+
+          </div>
+          @endforeach
+
+          @else
+          <div class="slide">
+            <img src="{{ asset('images/experience-placeholder.webp') }}" 
+            alt="{{ $experience->title }}">
+          </div>
+
+        @endif
+        
       </div>
+
+      {{-- <button
+            type="button"
+            class="lightbox-trigger"
+            aria-label=""
+            id="lightboxTrigger">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/>
+            </svg>
+        </button> --}}
 
       <!-- Left / Right Navigation Arrows -->
       <button class="nav-arrow prev" id="prevBtn" aria-label="Previous Slide">
@@ -50,7 +72,7 @@
 
       <div class="lightbox-loader" id="lightboxLoader"></div>
 
-      <!-- Tombol Navigasi Lightbox -->
+      <!-- Lightbox Navigation Button -->
       <button class="lightbox-nav prev" id="lightboxPrev" aria-label="Previous Image">
         <svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
       </button>
@@ -62,6 +84,12 @@
       </button>
 
       <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+
+         <!-- Floating Card Info -->
+    <div class="hero-info-card mobile">
+        <h1>{{ $experience->title }}</h1>
+        <p>{{ $experience->short_description }}</p>
     </div>
   </section>
 
@@ -79,7 +107,7 @@
         <div class="specs-card">
           <!-- Duration -->
           <div class="spec-item">
-            <img src="{{ asset('icons/ic-clock.svg') }}" />
+            <img src="{{ asset('icons/ic-clock.svg') }}" class="spec-icon"/>
             <div class="spec-details">
               <span class="spec-label">Duration</span>
               <span class="spec-value">{{ $experience->duration }}</span>
@@ -88,7 +116,7 @@
 
           <!-- Group Size -->
           <div class="spec-item">
-            <img src="{{ asset('icons/ic-group.svg') }}" />
+            <img src="{{ asset('icons/ic-group.svg') }}" class="spec-icon" />
             <div class="spec-details">
               <span class="spec-label">Group Size</span>
               <span class="spec-value">
@@ -102,7 +130,7 @@
 
           <!-- Price -->
           <div class="spec-item">
-            <img src="{{ asset('icons/ic-pricetag.svg') }}"/>
+            <img src="{{ asset('icons/ic-pricetag.svg') }}" class="spec-icon"/>
             <div class="spec-details">
               <span class="spec-label">Price</span>
               <span class="spec-value">Rp {{ number_format($experience->price, 0, ',', '.') }}/person</span>
@@ -112,7 +140,8 @@
           <!-- Location -->
           @if ($experience->location)
           <div class="spec-item">
-            <img src="{{ asset('icons/ic-location.svg') }}" />
+            <img src="{{ asset('icons/ic-location.svg') }}"
+            class="spec-icon" />
             <div class="spec-details">
               <span class="spec-label">Location</span>
               <span class="spec-value">{{ $experience->location }}</span>
@@ -123,7 +152,7 @@
           <!-- Stay -->
           @if ( $experience->stay->isNotEmpty() )
           <div class="spec-item">
-            <img src="{{ asset('icons/ic-stay.svg') }}" />
+            <img src="{{ asset('icons/ic-stay.svg') }}" class="spec-icon" />
             <div class="spec-details">
               @foreach ($experience->stay as $stay)
                 <span class="spec-label">Stay</span>
@@ -134,10 +163,18 @@
           @endif
         </div>
 
-        <!-- Call to Action Buttons -->
-        <a href="#book" class="overview-btn-primary">Book Now</a>
-        <a href="https://wa.me/6281138274321" target="_blank" class="overview-btn-outline">Questions? Chat with us</a>
-
+        <a href="#" 
+          class="overview-btn-primary"
+          data-whatsapp-type="experienceBook"
+          data-experience-title="{{ $experience->title }}">
+          Book Now
+        </a>
+        <a href="#" 
+          class="overview-btn-outline" 
+          data-whatsapp-type="experienceDetail"
+          data-experience-title="{{ $experience->title }}">
+          Questions? Chat with us
+        </a>
       </div>
     </div>
   </section>
@@ -261,6 +298,7 @@
     </div>
 
     <!-- FAQ Accordion -->
+    @if ($experience->faq->isNotEmpty())
     <div>
       <div class="faq-header">
         <h2 class="faq-main-title">Questions we get asked</h2>
@@ -281,21 +319,23 @@
         @endforeach
       </div>
     </div>
+    @endif
 
   </section>
 
   <section class="details-cta-wrapper">
     <div class="details-cta-container">
       
-      <!-- Judul & Subtitle -->
       <h2 class="details-cta-title">Ready for a full day well spent?</h2>
       <p class="details-cta-subtitle">Book your date or reach out first, no commitment required.</p>
 
-      <!-- Tombol Aksi (CTA) -->
       <div class="details-cta-actions">
         
-        <!-- Primary Action: WhatsApp -->
-        <a href="https://wa.me/YOUR_NUMBER_HERE" class="details-action-chip primary" target="_blank" rel="noopener">
+        <!-- Primary Action -->
+        <a href="#" 
+        class="details-action-chip primary"
+        data-whatsapp-type="experienceBook"
+        data-experience-title="{{ $experience->title }}">
           <span>Book via WhatsApp</span>
         </a>
 
@@ -314,5 +354,4 @@
       </div> --}}
     </div>
   </section>
-
 @endsection

@@ -5,16 +5,84 @@
 @section('content') 
 
 <section class="home-hero">
+    <img 
+      class="home-hero-image"
+      src="{{ asset('images/experience-placeholder.webp') }}"
+      width="1920"
+      height="1080"
+      fetchpriority="high" />
+
     <div class="home-hero-inner animate-scroll">
-        <div class="home-hero-label">Travel · Empower · Restore</div>
-        <h1>The trip you came to Flores for</h1>
+        <div class="home-hero-label">FLORES · EAST NUSA TENGGARA · INDONESIA</div>
+        <h1>Beyond Komodo. <br> Closer to Communities.</h1>
         <p class="sub">
-            An hour from Labuan Bajo, you'll have lunch cooked by a woman who's lived by this coastline her whole life, walk paths that predate any guidebook, and watch the sun drop behind Komodo from a hill the village has been climbing for generations.
+           Ever wanted to know a place beyond its attractions? Imagine returning home from Flores with more than photographs: with stories, connections and a deeper understanding of the place you visited.
         </p>
         <div class="hero-button">
-            <a href="{{ route('explore') }}" class="btn home-btn-primary">Find Your Experience</a>
+            <a href="{{ route('explore') }}" class="btn home-btn-primary">
+              Find Your Experience 
+              <span>@include('icons.ic_arrow', ['class' => 'ic-arrow-hero'])</span>
+            </a>
         </div>
     </div>
+</section>
+
+<section class="home-why-travel">
+  <div class="home-why-travel-container animate-scroll">
+    
+    <div class="home-why-travel-layout">
+      
+      <!-- Left Sticky Editorial Statement -->
+      <div class="home-why-travel-lead">
+        <h2 class="home-why-travel-title">
+          There is more to a place than <em>its attractions.</em>
+        </h2>
+        {{-- <svg class="home-why-travel-contour" viewBox="0 0 220 24" fill="none" aria-hidden="true">
+          <path d="M2 16C42 4 74 22 114 12C154 2 182 18 218 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/> --}}
+        </svg>
+      </div>
+
+      <!-- Right Interactive Typographic Ledger -->
+      <div class="home-why-travel-list">
+        
+        <article class="home-why-travel-item">
+          <span class="home-why-travel-index">01</span>
+          <div class="home-why-travel-body">
+            <h3 class="home-why-travel-question">What do we miss when we travel too fast?</h3>
+            <p class="home-why-travel-answer">
+              From one photo stop to the next, the stories of the people who live there often get left behind.
+            </p>
+          </div>
+          {{-- <span class="home-why-travel-marker" aria-hidden="true"></span> --}}
+        </article>
+
+        <article class="home-why-travel-item">
+          <span class="home-why-travel-index">02</span>
+          <div class="home-why-travel-body">
+            <h3 class="home-why-travel-question">Where does our travel spending go?</h3>
+            <p class="home-why-travel-answer">
+              A journey can be designed so its economic benefit also reaches the residents who welcome us.
+            </p>
+          </div>
+          {{-- <span class="home-why-travel-marker" aria-hidden="true"></span> --}}
+        </article>
+
+        <article class="home-why-travel-item">
+          <span class="home-why-travel-index">03</span>
+          <div class="home-why-travel-body">
+            <h3 class="home-why-travel-question">Can travel help protect the places we love?</h3>
+            <p class="home-why-travel-answer">
+              Learning first-hand about mangroves and coastal life makes caring for nature feel close rather than distant.
+            </p>
+          </div>
+          {{-- <span class="home-why-travel-marker" aria-hidden="true"></span> --}}
+        </article>
+
+      </div>
+
+    </div>
+
+  </div>
 </section>
 
 <section class="experiences">
@@ -40,7 +108,8 @@
                         src="{{ $experience->coverImage?->image
                         ? Storage::url($experience->coverImage->image)
                         : asset('images/experience-placeholder.jpg') }}"
-                        alt="{{ $experience->coverImage->alt_text ?? $experience->title }}" />
+                        alt="{{ $experience->coverImage->alt_text ?? $experience->title }}"
+                        loading="lazy" />
                 </div>
                 <div class="card-content">
                     <h3>{{ $experience->title }}</h3>
@@ -124,23 +193,27 @@
   <section class="home-impact-section">
     <div class="home-impact-container animate-scroll">
       <span class="home-impact-title">I M P A C T</span>
-      <h2 class="home-impact-subtitle">What your visit actually does</h2>
+      <h2 class="home-impact-subtitle">What your visit actually does?</h2>
       <p class="home-impact-description">
         A portion of every booking goes directly to the Warloka village fund, not to a platform, not to an agency. The community earns from the people who visit.<br>
         That's the structure, not the slogan.
       </p>
-      <a href="#" class="btn-impact">Read Impact Stories</a>
+      <a href="{{ route('impact') }}" class="btn-impact">Read Impact Stories</a>
     </div>
   </section>
 
   <section class="home-cta-section">
     <div class="home-cta-container animate-scroll">
-      <h2 class="home-cta-title">Ready to experience it yourself</h2>
+      <h2 class="home-cta-title">Ready to experience it yourself?</h2>
       <p class="home-cta-description">We're happy to answer your questions first. No commitment needed.</p>
       
       <div class="button-group">
-        <a href="#" class="btn-cta">See All Experiences</a>
-        <a href="#" class="btn-cta">Chat on WhatsApp</a>
+        <a href="{{ route('explore') }}" class="cta-impact-btn-full-primary">See All Experiences</a>
+        {{-- <a href="#" class="btn-cta" data-whatsapp-type="experience">Chat on WhatsApp</a> --}}
+        <a href="#" class="cta-impact-btn-full-secondary" data-whatsapp-type="impact">
+          @include('icons.ic-wa', ['class' => 'ic-wa-impact'])
+          Ask via WhatsApp
+        </a>
       </div>
     </div>
   </section>

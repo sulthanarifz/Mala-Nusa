@@ -1,60 +1,83 @@
-.hero {
+/* HERO SECTION */
+.home-hero {
     position: relative;
-    min-height: 650px;
+    min-height: 100vh;
+    width: 100%;
     display: flex;
     align-items: center;
-    background-image:
-        linear-gradient(
-            180deg,
-            rgba(28, 36, 26, 0.35) 0%,
-            rgba(28, 36, 26, 0.65) 100%
-        ),
-        url("../../../public/images/welcomesection.jpg");
-    background-size: cover;
     background-position: center;
     color: #fff;
+    overflow: hidden;
+    padding: 120px 20px 60px;
 }
 
-.hero-inner {
-    max-width: var(--max-width);
+.home-hero-image {
+    width: 100%;
+    height: 100%;
+    inset: 0;
+    position: absolute;
+    object-fit: cover;
+    object-position: center;
+    z-index: -2;
+}
+
+.home-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(28, 36, 26, 0.9) 0%,
+        rgba(28, 36, 26, 0.75) 35%,
+        rgba(28, 36, 26, 0.35) 65%,
+        rgba(28, 36, 26, 0.1) 100%
+    );
+    z-index: -1;
+}
+
+.home-hero-inner {
+    width: 100%;
+    max-width: 1040px;
     margin: 0 auto;
     padding: 0 24px;
 }
 
-.hero-label {
-    font-size: 13px;
+.home-hero-label {
+    font-size: 14px;
     letter-spacing: 0.1em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.85);
-    margin-bottom: 6px;
+    color: rgba(255, 255, 255, 1);
+    font-weight: bold;
 }
 
-.hero h1 {
+.home-hero h1 {
     color: #fff;
     font-family: "Cormorant Garamond", serif;
-    max-width: 640px;
-    margin-bottom: 0px;
-    font-size: clamp(32px, 5vw, 52px);
+    max-width: 750px;
+    font-size: clamp(60px, 5vw, 70px);
+    letter-spacing: 1px;
+    line-height: 1.1;
     font-weight: 500;
     font-style: normal;
 }
 
-.hero .sub {
-    font-size: 18px;
+.home-hero .sub {
+    font-size: 15px;
     color: rgba(255, 255, 255, 0.9);
     max-width: 560px;
-    margin-bottom: 25px;
+    margin-bottom: 10px;
     line-height: 1.6;
 }
 
-.hero .cta-row {
+.home-hero {
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
 }
 
+/* EXPERIENCES SECTION */
 .experiences {
-    padding: 40px 0;
+    padding: 40px 0px 70px;
 }
 
 .section-header {
@@ -71,12 +94,17 @@
 .experience-second-title {
     color: var(--color-text);
     margin-bottom: 5px;
+    letter-spacing: 4%;
+}
+
+.experience-description {
+    color: grey;
 }
 
 /* Outer Wrapper untuk outer background */
 .features-section {
     width: 100%;
-    background-color: #556b54; /* Green sage utama */
+    background-color: #556b54;
     display: flex;
     justify-content: center;
     padding: 80px 24px;
@@ -84,10 +112,11 @@
 
 /* Inner Container untuk membatasi max-width */
 .features-container {
-    max-width: 1100px;
+    max-width: 1000px;
     width: 100%;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 0.8fr 1fr;
+    padding-left: 40px;
     gap: 60px;
     align-items: center;
     color: #ffffff;
@@ -95,23 +124,23 @@
 
 /* Kolom Kiri: Headline & Subtitle */
 .left-column h2 {
-    font-family: "Georgia", serif; /* Font Serif miring untuk judul utama */
+    font-family: "Georgia", serif;
     font-size: 52px;
     font-weight: 400;
     font-style: italic;
     line-height: 1.1;
-    margin-bottom: 24px;
+    margin-bottom: 12px;
 }
 
 .left-column h3 {
-    font-size: 22px;
-    font-weight: 600;
-    margin-bottom: 12px;
+    font-size: 20px;
+    letter-spacing: 0.5px;
+    font-weight: 500;
     line-height: 1.3;
 }
 
 .left-column p {
-    font-size: 16px;
+    font-size: 14px;
     color: #e0e6df;
     line-height: 1.5;
     max-width: 420px;
@@ -127,7 +156,7 @@
 .feature-item {
     display: flex;
     align-items: flex-start;
-    gap: 20px;
+    gap: 6px;
 }
 
 /* Icon Container */
@@ -141,35 +170,92 @@
 }
 
 .feature-icon img {
-    width: 32px;
-    height: 32px;
+    width: 26px;
+    height: 26px;
     object-fit: contain;
 }
 
 /* Content Feature */
 .feature-text h4 {
     font-size: 20px;
+    letter-spacing: 0.5px;
     font-weight: 600;
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     padding-top: 8px;
 }
 
 .feature-text p {
-    font-size: 15px;
+    font-size: 14px;
     color: #d8e2d7;
     line-height: 1.5;
 }
 
-.impact-section {
+/* Responsive untuk layar HP/Tablet */
+@media (max-width: 768px) {
+    .home-hero {
+        padding: 90px 20px 60px;
+    }
+
+    .features-section {
+        padding: 60px 30px;
+    }
+
+    .features-container {
+        padding-left: 0px;
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .home-hero-label {
+        font-size: 11px;
+    }
+
+    .home-hero h1 {
+        font-size: 40px;
+        line-height: 1.2;
+    }
+
+    .home-hero .sub {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.9);
+        max-width: 400px;
+        margin-bottom: 14px;
+        line-height: 1.6;
+    }
+
+    .left-column {
+        text-align: center;
+    }
+
+    .left-column p {
+        max-width: 100%;
+    }
+
+    .left-column h2 {
+        font-size: 40px;
+    }
+
+    .left-column p {
+        font-size: 14px;
+    }
+
+    .feature-text p {
+        font-size: 14px;
+    }
+}
+
+/* IMPACT SECTION */
+
+.home-impact-section {
     width: 100%;
-    background-color: #ffffff; /* Container Tengah Putih */
+    background-color: #ffffff;
     padding: 50px 24px;
     display: flex;
     justify-content: center;
     text-align: center;
 }
 
-.impact-container {
+.home-impact-container {
     max-width: 650px;
     width: 100%;
     display: flex;
@@ -177,26 +263,26 @@
     align-items: center;
 }
 
-.impact-title {
-    font-size: 30px;
+.home-impact-title {
+    font-size: 32px;
     font-weight: 800;
     letter-spacing: 1px;
-    color: #333333;
+    color: var(--color-primary-light);
     text-transform: uppercase;
     margin-bottom: 10px;
 }
 
-.impact-subtitle {
-    font-size: 32px;
+.home-impact-subtitle {
+    font-size: 26px;
     font-weight: 700;
     color: #2b2b2b;
     margin-bottom: 16px;
     line-height: 1;
 }
 
-.impact-description {
+.home-impact-description {
     font-size: 15px;
-    color: #4a4a4a;
+    color: gray;
     line-height: 1.6;
     margin-bottom: 20px;
 }
@@ -204,10 +290,11 @@
 .btn-impact {
     background-color: #556b54;
     color: #ffffff;
-    padding: 14px 32px;
-    border-radius: 12px;
-    font-size: 16px;
+    padding: 18px 32px;
+    border-radius: 10px;
+    font-size: 14px;
     font-weight: 600;
+    letter-spacing: 0.5px;
     border: none;
     cursor: pointer;
     text-decoration: none;
@@ -224,16 +311,16 @@
     transform: scale(0.98);
 }
 
-.cta-section {
+.home-cta-section {
     width: 100%;
-    background-color: #dce1dc;
+    background-color: #2d3b2d;
     padding: 80px 24px;
     display: flex;
     justify-content: center;
     text-align: center;
 }
 
-.cta-container {
+.home-cta-container {
     max-width: 700px;
     width: 100%;
     display: flex;
@@ -241,58 +328,324 @@
     align-items: center;
 }
 
-.cta-title {
+.home-cta-title {
+    font-family: "Georgia", serif;
     font-size: 36px;
-    font-weight: 600;
-    color: #333333;
+    font-weight: 400;
+    color: white;
     margin-bottom: 16px;
     letter-spacing: 1px;
 }
 
-.cta-description {
+.home-cta-description {
     font-size: 16px;
-    color: #4a504a;
+    color: rgba(255, 255, 255, 0.82);
     margin-bottom: 32px;
 }
 
-/* Layout Dua Tombol Samping-sampingan */
 .button-group {
     display: flex;
     gap: 16px;
     justify-content: center;
-    flex-wrap: wrap; /* Auto drop ke bawah kalau di layar HP sempit */
+    flex-wrap: wrap;
 }
 
 .btn-cta {
-    background-color: #556b54;
-    color: #ffffff;
-    padding: 14px 28px;
-    border-radius: 12px;
-    font-size: 16px;
-    font-weight: 600;
-    border: none;
-    cursor: pointer;
+    background-color: #ffffff;
+    color: #2d3b2d;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 16px 26px;
+    border-radius: 10px;
     text-decoration: none;
-    transition:
-        background-color 0.2s ease,
-        transform 0.1s ease;
+    text-align: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 }
 
 .btn-cta:hover {
-    background-color: #465945;
+    background-color: #f0f4ef;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
 }
 
 .btn-cta:active {
     transform: scale(0.98);
 }
 
-/* Responsive untuk layar HP/Tablet */
 @media (max-width: 768px) {
-    .features-container {
-        grid-template-columns: 1fr;
-        gap: 40px;
+    .experience-title {
+        font-size: 22px;
     }
-    .left-column h2 {
-        font-size: 40px;
+
+    .experience-second-title {
+        font-size: 18px;
+    }
+
+    .experience-description {
+        font-size: 14px;
+    }
+
+    .home-impact-title {
+        font-size: 28px;
+    }
+
+    .home-impact-subtitle {
+        font-size: 22px;
+    }
+
+    .home-impact-description {
+        font-size: 14px;
+    }
+
+    .btn-impact {
+        width: 100%;
+        padding: 14px 28px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .button-group {
+        width: 100%;
+        flex-direction: column;
+        gap: 16px;
+        /* align-items: center; */
+    }
+
+    .home-cta-section {
+        padding: 50px 24px;
+        display: flex;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .home-cta-title {
+        font-size: 28px;
+    }
+
+    .home-cta-description {
+        font-size: 14px;
+    }
+}
+
+/* HOME WHY TRAVEL SECTION */
+
+.home-why-travel {
+    width: 100%;
+    background-color: #f6f5f0;
+    padding: 80px 24px;
+}
+
+.home-why-travel-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.home-why-travel-layout {
+    display: grid;
+    grid-template-columns: 0.85fr 1.25fr;
+    gap: 72px;
+    align-items: start;
+}
+
+/* Left Sticky Column */
+.home-why-travel-lead {
+    position: sticky;
+    top: 120px;
+}
+
+.home-why-travel-title {
+    font-family: "Georgia", serif;
+    font-size: 46px;
+    font-weight: 400;
+    color: #1a241a;
+    line-height: 1.18;
+    letter-spacing: -0.6px;
+    margin: 0 0 28px 0;
+}
+
+.home-why-travel-title em {
+    font-style: italic;
+    color: #536752;
+}
+
+.home-why-travel-contour {
+    width: 160px;
+    height: auto;
+    color: #536752;
+    opacity: 0.45;
+    display: block;
+}
+
+.home-why-travel-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #dce4db;
+}
+
+.home-why-travel-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 56px 1fr 12px;
+    gap: 24px;
+    align-items: start;
+    padding: 36px 24px;
+    border-bottom: 1px solid #dce4db;
+    border-radius: 0;
+    transition:
+        background-color 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        padding-left 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        opacity 0.35s ease;
+}
+
+/* Left Sage Indicator Bar on Hover */
+.home-why-travel-item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: #536752;
+    transform: scaleY(0);
+    transform-origin: center;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.home-why-travel-index {
+    font-family: "Georgia", serif;
+    font-style: italic;
+    font-size: 26px;
+    line-height: 1.2;
+    color: #8b9a8a;
+    transition:
+        color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.home-why-travel-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.home-why-travel-question {
+    font-family: "Georgia", serif;
+    font-size: 23px;
+    font-weight: 400;
+    color: #1a241a;
+    line-height: 1.32;
+    margin: 0;
+    transition: color 0.3s ease;
+}
+
+.home-why-travel-answer {
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Roboto,
+        sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #555e54;
+    margin: 0;
+    max-width: 540px;
+}
+
+.home-why-travel-marker {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #c8d3c7;
+    margin-top: 10px;
+    transition:
+        background-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+/* Desktop Spotlight Hover Interactions */
+@media (hover: hover) {
+    .home-why-travel-list:has(.home-why-travel-item:hover)
+        .home-why-travel-item:not(:hover) {
+        opacity: 0.52;
+    }
+
+    .home-why-travel-item:hover {
+        background-color: #eef3ed;
+        padding-left: 32px;
+    }
+
+    .home-why-travel-item:hover::before {
+        transform: scaleY(1);
+    }
+
+    .home-why-travel-item:hover .home-why-travel-index {
+        color: #2d3b2d;
+        transform: translateX(2px);
+    }
+
+    .home-why-travel-item:hover .home-why-travel-question {
+        color: #2d3b2d;
+    }
+
+    .home-why-travel-item:hover .home-why-travel-marker {
+        background-color: #536752;
+        transform: scale(1.4);
+    }
+}
+
+@media (max-width: 960px) {
+    .home-why-travel {
+        padding: 80px 20px;
+    }
+
+    .home-why-travel-layout {
+        grid-template-columns: 1fr;
+        gap: 44px;
+    }
+
+    .home-why-travel-lead {
+        position: static;
+    }
+
+    .home-why-travel-title {
+        font-size: 36px;
+        max-width: 540px;
+    }
+}
+
+@media (max-width: 600px) {
+    .home-why-travel {
+        padding: 64px 16px;
+    }
+
+    .home-why-travel-title {
+        font-size: 30px;
+        margin-bottom: 20px;
+    }
+
+    .home-why-travel-item {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 28px 12px;
+    }
+
+    .home-why-travel-index {
+        font-size: 20px;
+    }
+
+    .home-why-travel-question {
+        font-size: 20px;
+    }
+
+    .home-why-travel-marker {
+        display: none;
     }
 }

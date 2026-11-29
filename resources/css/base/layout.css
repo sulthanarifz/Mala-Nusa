@@ -3,11 +3,11 @@
     font-optical-sizing: auto;
     font-weight: auto;
     font-style: normal;
+    -webkit-tap-highlight-color: transparent;
 }
 
 .container {
     width: min(calc(100% - 3rem), var(--container-width));
-
     margin-inline: auto;
 }
 

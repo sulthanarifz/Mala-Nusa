@@ -1,13 +1,16 @@
-.hero-buttons {
+.hero-button {
     display: flex;
     gap: 0px;
     margin-top: 0px;
 }
 
 .btn {
+    display: inline-flex;
+    align-items: center;
     text-decoration: none;
-    padding: 14px 28px;
+    padding: 12px 28px;
     border-radius: 10px;
+    font-size: 14px;
     font-weight: 600;
     transition: 0.3s;
 }
@@ -17,8 +20,15 @@
     color: var(--color-primary);
 }
 
+.ic-arrow-hero {
+    position: relative;
+    fill: currentColor;
+    margin-left: 7px;
+    top: 2.2px;
+}
+
 .home-btn-primary:hover {
-    background: var(--color-primary-light);
+    background: var(--color-primary);
     color: white;
 }
 
@@ -30,4 +40,24 @@
 .btn-secondary:hover {
     background: white;
     color: #0f172a;
+}
+
+@media (max-width: 768px) {
+    .btn {
+        display: flex;
+        align-items: center;
+        text-decoration: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        font-weight: 600;
+        transition: 0.3s;
+        font-size: 12px;
+    }
+
+    .ic-arrow-hero {
+        position: relative;
+        fill: currentColor;
+        margin-left: 7px;
+        scale: 0.8;
+    }
 }

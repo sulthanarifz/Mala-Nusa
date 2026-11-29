@@ -1,10 +1,11 @@
-/* Container Utama Footer */
 .site-footer {
     width: 100%;
-    background-color: #536752; /* Deep Sage Green khas Mala Nusa */
+    background-color: #536752;
     color: #e5ebe4;
-    padding: 80px 24px;
+    padding: 60px 24px;
+    padding-bottom: 20px;
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
 }
 
@@ -12,12 +13,12 @@
     max-width: 1100px;
     width: 100%;
     display: grid;
-    grid-template-columns: 1.5fr 0.4fr 1fr 1fr; /* 3 Kolom Asimetris */
+    grid-template-columns: 1.5fr 0.4fr 1fr 1fr;
     gap: 60px;
     align-items: start;
 }
 
-/* --- KOLOM 1: Brand & Description --- */
+/* Mala Nusa Brand Column */
 .footer-brand {
     display: flex;
     flex-direction: column;
@@ -53,7 +54,7 @@
     max-width: 320px;
 }
 
-/* --- KOLOM 2: Links Navigation --- */
+/* Navigation Links Column */
 .footer-col-title {
     font-size: 14px;
     font-weight: 700;
@@ -80,11 +81,11 @@
     color: #ffffff;
 }
 
-/* --- KOLOM 3: Based In & Contact Us --- */
+/* Location & Contact Column */
 .footer-contact-group {
     display: flex;
     flex-direction: column;
-    gap: 28px;
+    gap: 16px;
 }
 
 .contact-info-text {
@@ -129,14 +130,69 @@
     fill: currentColor;
 }
 
-/* --- RESPONSIVE DESIGN --- */
-@media (max-width: 868px) {
+.footer-copyright {
+    flex-basis: 100%;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    margin-top: 32px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.footer-copyright p {
+    margin: 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+@media (max-width: 900px) {
     .footer-container {
-        grid-template-columns: 1fr; /* Tumpuk 1 kolom di layar tablet & HP */
-        gap: 40px;
+        grid-template-columns: 1.6fr 1fr;
+        gap: 30px;
     }
 
     .site-footer {
-        padding: 60px 20px;
+        padding: 60px 60px;
+        padding-bottom: 20px;
+    }
+}
+
+@media (max-width: 640px) {
+    .site-footer {
+        padding: 40px 20px;
+    }
+
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .right {
+        min-width: 161px;
+    }
+
+    .footer-brand {
+        align-items: center;
+    }
+
+    .footer-description {
+        text-align: center;
+    }
+
+    .footer-description {
+        max-width: 100%;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-contact-group {
+        grid-template-columns: 1fr 1fr;
+        grid-column: 1 / -1;
+        display: grid;
+    }
+
+    .footer-follow-us {
+        grid-column: 2;
     }
 }

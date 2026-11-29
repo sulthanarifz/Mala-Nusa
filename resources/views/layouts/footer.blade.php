@@ -1,7 +1,7 @@
 <footer class="site-footer">
     <div class="footer-container">
       
-      <!-- Kolom 1: Brand Logo & Short Desc -->
+      <!-- Brand Logo & Short Desc -->
       <div class="footer-brand">
         <a href="{{ route('home') }}" class="footer-logo">
           <img
@@ -14,7 +14,7 @@
         </p>
       </div>
 
-      <!-- Kolom 2: Navigation Links -->
+      <!-- Navigation Links -->
       <div class="footer-links-col">
         <h4 class="footer-col-title">Links</h4>
         <ul class="footer-links">
@@ -26,15 +26,19 @@
       </div>
 
       <div class="footer-links-col">
-        <h4 class="footer-col-title">Experiences</h4>
+        <h4 class="footer-col-title right">Experiences</h4>
         <ul class="footer-links">
-          <li><a href="/about">Warloka in a Flash (Half Day)</a></li>
-          <li><a href="/explore">A Full Day in Warloka Pesisir</a></li>
-          <li><a href="/impact">Life in Warloka: Village Stay</a></li>
+          @forelse ($footerExperiences as $experience)
+            <li><a href="{{ url('/explore/' . $experience->slug) }}">
+              {{ $experience->title }}
+            </a></li>
+          @empty
+            <li>New experiences coming soon.</li>
+          @endforelse
         </ul>
       </div>
 
-      <!-- Kolom 3: Based In & Contact Info -->
+      <!-- Based In & Contact Info -->
       <div class="footer-contact-group">
         <div>
           <h4 class="footer-col-title">Based In</h4>
@@ -45,7 +49,7 @@
           <h4 class="footer-col-title">Contact Us</h4>
           <div class="footer-contact-list">
             <!-- WhatsApp -->
-            <a href="https://wa.me/6281138274321" target="_blank" rel="noopener noreferrer" class="footer-contact-item">
+            <a href="#" class="footer-contact-item" data-whatsapp-type="contact">
               @include('icons.ic-wa', ['class' => 'footer-contact-icon-wa'])
               +62 811 3827 431
             </a>
@@ -57,6 +61,21 @@
             </a>
           </div>
         </div>
-      </div>
+
+        <div class="footer-follow-us">
+          <h4 class="footer-col-title">Follow Us</h4>
+          <a href="https://www.instagram.com/mala.nusa/" 
+          class="footer-contact-item"
+          target="_blank"
+          rel="noopener noreferrer">
+            @include('icons.ic-instagram', ['class' => 'footer-contact-icon-wa'])
+          </a>
+        </div>
+      </div> 
+    </div>
+    <div class="footer-copyright">
+        <p>
+            &copy; {{ now()->year }} Mala Nusa. All rights reserved.
+        </p>
     </div>
   </footer>

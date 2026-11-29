@@ -32,7 +32,7 @@
   <section class="experiences">
     <div class="container">
         <div class="section-header animate-scroll">
-            <h3 class="experience-title">THREE EXPERIENCES ONE VILLAGE</h3>
+            <h3 class="experience-title">Three Experiences One Village</h3>
             <h2 class="experience-second-title">Choose how deep you want to go</h2>
         </div>
         <div class="experience-grid">
@@ -120,7 +120,7 @@
           All programs are available as private departures for any group size, or customised around your specific interests.
         </p>
         <p class="column-text">
-          Contact us via <a href="https://wa.me/YOUR_NUMBER" class="highlight-link">WhatsApp</a> for custom pricing.
+          Contact us via <a href="#" class="highlight-link" data-whatsapp-type="privateTrip">WhatsApp</a> for custom pricing.
         </p>
       </div>
 

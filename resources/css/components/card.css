@@ -19,8 +19,8 @@
     box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.2);
 }
 
-.experience-card:hover {
-    transform: translateY(-4px);
+.animate-scroll.is-visible.experience-card:hover {
+    transform: translateY(-6px);
 }
 
 .card-image {
@@ -59,21 +59,24 @@
 }
 
 .card-content {
-    padding: 22px;
+    padding: 20px 20px 16px 20px;
     height: 100%;
 }
 
 .card-content > h3 {
     color: var(--color-primary-dark);
+    font-size: 18px;
 }
 
 .duration {
     color: var(--color-primary);
     margin: 6px 0;
     font-weight: 600;
+    font-size: 15px;
 }
 
 .card-description {
+    font-size: 14px;
     line-height: 1.2;
     height: calc(1.2em * 4);
     color: #666;
@@ -89,7 +92,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding-top: 24px;
+    padding-top: 4px;
 }
 
 .price > strong {
@@ -107,12 +110,12 @@
     align-items: center;
     justify-content: space-between;
     gap: 6px;
-    background-color: var(--color-primary); /* Warna hijau sage gelap */
+    background-color: var(--color-primary);
     color: #ffffff;
     text-decoration: none;
     padding: 6px 6px 6px 14px;
     border-radius: 999px;
-    font-size: 18px;
+    font-size: 16px;
     border: none;
     cursor: pointer;
     transition:
@@ -141,9 +144,9 @@
     transition: transform 0.3s ease;
 }
 
-/* .card-detail-btn:hover {
+.card-detail-btn:hover {
     background-color: #465945;
-} */
+}
 
 .card-detail-btn:hover .icon-circle img {
     transform: rotate(-45deg);
@@ -151,4 +154,53 @@
 
 .card-detail-btn:active {
     transform: scale(0.9);
+}
+
+@media (max-width: 768px) {
+    .card-content {
+        padding: 12px 20px 14px 20px;
+    }
+
+    .card-content > h3 {
+        font-size: 16px;
+    }
+
+    .duration {
+        font-size: 14px;
+    }
+
+    .card-description {
+        font-size: 12px;
+        height: calc(1.3em * 3);
+    }
+
+    .price > strong {
+        font-size: 14px;
+    }
+
+    .price > span {
+        font-size: 12px;
+    }
+
+    .card-detail-btn {
+        display: inline-flex;
+        gap: 6px;
+        padding: 6px 6px 6px 14px;
+        font-size: 14px;
+    }
+
+    .icon-circle {
+        width: 22px;
+        height: 22px;
+    }
+
+    .icon-circle > img {
+        width: 22px;
+        height: 22px;
+        stroke-width: 2.5;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        fill: none;
+        transition: transform 0.3s ease;
+    }
 }

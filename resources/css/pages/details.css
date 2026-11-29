@@ -68,7 +68,66 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    pointer-events: none; /* Mencegah bug drag gambar bawaan browser */
+    pointer-events: none;
+}
+
+/* Tombol expand di kanan atas gambar */
+.lightbox-trigger {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 3;
+
+    width: 44px;
+    height: 44px;
+    padding: 11px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+    background: rgba(0, 0, 0, 0.45);
+    border: 0px solid rgba(255, 255, 255, 0.35);
+    border-radius: 50%;
+    backdrop-filter: blur(6px);
+    cursor: pointer;
+
+    opacity: 0.8;
+
+    transition:
+        background-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.lightbox-trigger:hover {
+    background: rgba(0, 0, 0, 0.7);
+    transform: scale(1.05);
+}
+
+.lightbox-trigger svg {
+    position: relative;
+    bottom: 0px;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.slider-container:hover .lightbox-trigger {
+    opacity: 1;
+}
+
+@media (max-width: 600px) {
+    .lightbox-trigger {
+        top: 12px;
+        right: 12px;
+        width: 40px;
+        height: 40px;
+    }
 }
 
 /* Floating Card Info di Pojok Kiri Bawah */
@@ -84,6 +143,10 @@
     z-index: 10;
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.hero-info-card.mobile {
+    display: none;
 }
 
 .hero-info-card h1 {
@@ -125,12 +188,12 @@
 }
 
 .dot.active {
-    width: 24px; /* Efek pill horizontal untuk slide aktif */
+    width: 24px; /*  */
     border-radius: 999px;
     background: #ffffff;
 }
 
-/* Navigation Arrows (Muncul saat hover) */
+/* Navigation Arrows  */
 .nav-arrow {
     position: absolute;
     top: 50%;
@@ -174,7 +237,7 @@
     fill: none;
 }
 
-/* ================= LIGHTBOX MODAL STYLES ================= */
+/* LIGHTBOX MODAL STYLES */
 .lightbox-modal {
     position: fixed;
     inset: 0;
@@ -287,14 +350,14 @@
     right: 100px;
 }
 
-/* Smooth Fade Effect saat ganti gambar di Lightbox */
+/* Smooth Fade Effect in Lightbox */
 .lightbox-img.fade-effect {
     opacity: 0.3;
     transform: scale(0.97);
     transition: all 0.15s ease;
 }
 
-/* Spinner indikator loading pada Lightbox */
+/* Loading Indicator */
 .lightbox-loader {
     position: absolute;
     width: 40px;
@@ -317,7 +380,6 @@
     }
 }
 
-/* Kunci status cursor navigasi saat proses muat gambar */
 .lightbox-modal.is-loading .lightbox-nav {
     opacity: 0.5;
     cursor: wait;
@@ -327,6 +389,7 @@
     .lightbox-nav.prev {
         left: 30px;
     }
+
     .lightbox-nav.next {
         right: 30px;
     }
@@ -346,7 +409,6 @@
     }
 }
 
-/* Container Section Utama */
 .overview-section {
     width: 100%;
     max-width: 1100px;
@@ -355,14 +417,13 @@
 }
 
 .overview-title {
-    font-size: 32px;
+    font-size: 28px;
     font-weight: 700;
     color: #1a1a1a;
     margin-bottom: 10px;
     letter-spacing: -0.5px;
 }
 
-/* Layout Grid 2 Kolom (Naratif & Card Sticky/Side) */
 .overview-grid {
     display: grid;
     grid-template-columns: 1fr 340px;
@@ -370,7 +431,6 @@
     align-items: start;
 }
 
-/* Kolom Kiri: Narrative Paragraphs */
 .overview-content {
     display: flex;
     flex-direction: column;
@@ -384,18 +444,17 @@
     margin: 0;
 }
 
-/* Kolom Kanan: Card Specs & Buttons */
+/* Experience Spec Card */
 .overview-sidebar {
     display: flex;
     flex-direction: column;
     gap: 16px;
     position: sticky;
-    top: 100px; /* Menempel saat discroll jika navbar fixed */
+    top: 100px;
 }
 
-/* Spec Card Component */
 .specs-card {
-    border: 1px solid #d4dfd2; /* Border sage lembut */
+    border: 1px solid #d4dfd2;
     border-radius: 20px;
     padding: 28px 24px;
     background-color: #ffffff;
@@ -417,7 +476,6 @@
     stroke-width: 1.8;
     fill: none;
     flex-shrink: 0;
-    margin-top: 2px;
 }
 
 .spec-details {
@@ -437,7 +495,6 @@
     color: #555555;
 }
 
-/* Action Buttons */
 .overview-btn-primary {
     width: 100%;
     background-color: #536752; /* Deep Sage Green */
@@ -477,7 +534,6 @@
     background-color: rgba(132, 187, 129, 0.1);
 }
 
-/* Container Utama Section */
 .timeline-section {
     width: 100%;
     max-width: 1100px;
@@ -486,7 +542,7 @@
 }
 
 .timeline-title {
-    font-size: 32px;
+    font-size: 28px;
     font-weight: 700;
     color: var(--color-title-text);
     margin-bottom: 25px;
@@ -539,7 +595,7 @@
     color: #ffffff;
 }
 
-/* timeline yang tidak aktif disembunyikan */
+/* Hide Inactive Timeline */
 .schedule-panel {
     display: none;
 }
@@ -550,7 +606,7 @@
 
 @media (max-width: 640px) {
     .schedule-tabs {
-        /* flex-direction: column; */
+        flex-direction: column;
     }
 
     .schedule-tab {
@@ -664,7 +720,7 @@
     font-size: 24px;
     font-weight: 700;
     color: var(--color-title-text);
-    margin-bottom: 28px;
+    margin-bottom: 22px;
 }
 
 /* --- KOLOM KIRI: What's Included --- */
@@ -824,14 +880,13 @@
     border-top: 1px solid #e2e8e0;
 }
 
-/* Details / Summary Component Native */
 .faq-item {
     border-bottom: 1px solid #e2e8e0;
     transition: background-color 0.2s ease;
 }
 
 .faq-item[open] {
-    background-color: #f9fbf9; /* Soft tint saat terbuka */
+    background-color: #f9fbf9;
 }
 
 .faq-summary {
@@ -890,7 +945,7 @@
 
 /* Container Banner Utama */
 .details-cta-container {
-    background-color: #f2f6f1; /* Soft Sage Background Tint */
+    background-color: #f2f6f1;
     border-radius: 24px;
     padding: 64px 32px;
     text-align: center;
@@ -941,7 +996,7 @@
     padding: 14px 28px;
     font-size: 15px;
     font-weight: 600;
-    border-radius: 50px; /* Pill Shape Modern */
+    border-radius: 50px;
     text-decoration: none;
     transition: all 0.25s ease;
     cursor: pointer;
@@ -949,7 +1004,7 @@
 
 .details-action-chip {
     background-color: transparent;
-    color: #536752 !important;
+    color: #536752;
     border: 1px solid #536752;
     padding: 12px 24px;
     border-radius: 10px;
@@ -972,7 +1027,7 @@
 
 .details-action-chip.primary {
     background-color: #536752;
-    color: #ffffff !important;
+    color: #ffffff;
     border-color: #536752;
 }
 
@@ -980,7 +1035,6 @@
     background-color: #425341;
 }
 
-/* Metadata Footer Info */
 .details-cta-meta {
     display: flex;
     align-items: center;
@@ -1001,27 +1055,16 @@
     color: #b5c4b3;
 }
 
-/* Icon SVG Ukuran Presisi */
 .icon-wa {
     width: 18px;
     height: 18px;
     fill: currentColor;
 }
 
-/* Responsive Scaling */
 @media (max-width: 640px) {
     .details-cta-container {
         padding: 44px 20px;
         border-radius: 18px;
-    }
-
-    .details-cta-title {
-        font-size: 24px;
-    }
-
-    .details-cta-subtitle {
-        font-size: 14px;
-        margin-bottom: 24px;
     }
 
     .details-cta-actions {
@@ -1044,7 +1087,6 @@
     }
 }
 
-/* Responsive adjustment */
 @media (max-width: 640px) {
     .transparency-card {
         padding: 28px 24px;
@@ -1059,13 +1101,20 @@
         font-size: 14px;
     }
 
+    .faq-main-title {
+        font-size: 24px;
+    }
+
     .faq-summary {
-        font-size: 15px;
+        font-size: 14px;
         padding: 18px 4px;
+    }
+
+    .faq-content {
+        font-size: 12px;
     }
 }
 
-/* Responsive untuk Tablet & Mobile */
 @media (max-width: 768px) {
     .info-grid {
         grid-template-columns: 1fr;
@@ -1077,8 +1126,6 @@
     }
 }
 
-/* --- RESPONSIVE DESIGN --- */
-/* Tablet (3 Kolom) */
 @media (max-width: 992px) {
     .timeline-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -1087,9 +1134,13 @@
     .timeline-item.last-in-row {
         grid-column: auto;
     }
+
+    .timeline-section {
+        padding-bottom: 10px;
+    }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 768px) {
     .timeline-grid {
         grid-template-columns: 1fr;
         row-gap: 0;
@@ -1105,10 +1156,9 @@
         position: relative;
         padding-right: 0;
         padding-left: 36px;
-        padding-bottom: 32px;
+        padding-bottom: 20px;
     }
 
-    /* Matikan garis horizontal desktop */
     .timeline-node::before {
         display: none;
     }
@@ -1124,7 +1174,7 @@
         margin-bottom: 0;
     }
 
-    /* Garis vertikal mengikuti tinggi item */
+    /* Itinerary Vertical Line */
     .timeline-item:not(.last-in-row)::before {
         content: "";
         position: absolute;
@@ -1146,11 +1196,63 @@
     }
 
     .timeline-time {
+        font-size: 14px;
         margin-bottom: 6px;
+    }
+
+    .timeline-item-title {
+        font-size: 14px;
+        margin-bottom: 6px;
+    }
+
+    .timeline-description {
+        font-size: 12px;
+    }
+
+    .included-item {
+        font-size: 13px;
+    }
+
+    .icon-check {
+        width: 14px;
+        height: 14px;
+    }
+
+    .icon-cross {
+        width: 14px;
+        height: 14px;
+    }
+
+    .info-desc {
+        font-size: 13px;
+    }
+
+    .section-subtitle {
+        margin-bottom: 16px;
+    }
+
+    .transparency-badge {
+        font-size: 12px;
+    }
+
+    .transparency-title {
+        font-size: 16px;
+    }
+
+    .transparency-desc {
+        font-size: 12px;
+    }
+
+    .details-cta-title {
+        font-size: 22px;
+    }
+
+    .details-cta-subtitle {
+        font-size: 13px;
+        margin-bottom: 20px;
     }
 }
 
-/* Responsive untuk Tablet & Mobile */
 @media (max-width: 868px) {
     .overview-grid {
         grid-template-columns: 1fr;
@@ -1163,18 +1265,89 @@
     }
 
     .overview-sidebar {
-        position: static; /* Hilangkan sticky di layar kecil */
-        order: 1; /* Pindahkan card ke atas di mobile jika diperlukan, atau hapus baris ini agar tetap di bawah */
+        position: static;
+        order: 1;
     }
 
     .overview-title {
         font-size: 26px;
         margin-bottom: 12px;
     }
+
+    .timeline-title {
+        font-size: 26px;
+        margin-bottom: 14px;
+    }
+
+    .overview-content {
+        font-size: 14px;
+    }
+
+    .specs-card {
+        padding: 20px 20px;
+    }
+
+    .spec-value {
+        font-size: 14px;
+    }
+
+    .schedule-tabs {
+        margin-bottom: 20px;
+    }
+
+    .schedule-tab-title {
+        font-size: 14px;
+    }
+
+    .schedulte-tab-description {
+        font-size: 12px;
+    }
+
+    .detail-info-section {
+        padding-bottom: 24px;
+    }
+
+    .faq-section {
+        padding-bottom: 32px;
+    }
+
+    .details-cta-wrapper {
+        padding-bottom: 32px;
+    }
 }
 
 /* Responsive */
 @media (max-width: 768px) {
+    .overview-title {
+        font-size: 24px;
+        margin-bottom: 12px;
+    }
+
+    .timeline-title {
+        font-size: 24px;
+    }
+
+    .overview-content {
+        font-size: 12px;
+    }
+
+    .specs-card {
+        padding: 20px 20px;
+    }
+
+    .spec-icon {
+        width: 18px;
+        height: 18px;
+    }
+
+    .spec-label {
+        font-size: 13px;
+    }
+
+    .spec-value {
+        font-size: 12px;
+    }
+
     .detail-hero-section {
         padding: 95px 16px 24px;
     }
@@ -1184,13 +1357,30 @@
         border-radius: 18px;
     }
 
+    .overview-btn-primary {
+        font-size: 14px;
+    }
+
+    .overview-btn-outline {
+        font-size: 14px;
+        font-weight: 600;
+    }
+
+    .hero-info-card.mobile {
+        display: block;
+        position: static;
+        margin-top: 15px;
+        border-color: rgba(83, 103, 82, 0.3);
+        padding: 16px 20px;
+        border-radius: 16px;
+    }
+
     .hero-info-card {
+        display: none;
         bottom: 16px;
         left: 16px;
         right: 16px;
         max-width: none;
-        padding: 16px 20px;
-        border-radius: 16px;
     }
 
     .hero-info-card h1 {
@@ -1208,6 +1398,6 @@
     }
 
     .nav-arrow {
-        display: none; /* Sembunyikan arrow di mobile, fokus full gesture touch */
+        display: none;
     }
 }

@@ -1,0 +1,126 @@
+@import "../../../../vendor/filament/filament/resources/css/theme.css";
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+.light-danger-action {
+    background-color: #fa5353;
+    /* color: #dc2626; */
+}
+
+.light-danger-action:hover {
+    background-color: #ce1e1e;
+}
+
+.fi-one-time-code-input-ctn {
+    margin-inline: auto;
+}
+
+form:has(.fi-one-time-code-input-ctn) {
+    text-align: center;
+}
+
+form:has(.fi-one-time-code-input-ctn) .fi-one-time-code-input-ctn {
+    margin-inline: auto;
+}
+
+form:has(.fi-one-time-code-input-ctn) .fi-fo-field-label-ctn {
+    justify-content: center;
+}
+
+form:has(.fi-one-time-code-input-ctn) .fi-link {
+    margin-inline: auto;
+}
+
+/* Toggle */
+
+.fi-fo-toggle {
+    display: flex;
+    align-items: center;
+}
+
+/* Account Widget */
+
+.account-widget-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.account-widget-user {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+}
+
+.account-widget-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 9999px;
+
+    background: #09090b;
+    color: #fff;
+
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.account-widget-info {
+    min-width: 0;
+}
+
+.account-widget-title {
+    margin: 0;
+
+    font-size: 0.875rem;
+    font-weight: 600;
+}
+
+.account-widget-name {
+    margin: 0.125rem 0 0;
+
+    font-size: 0.875rem;
+    color: var(--gray-400);
+}
+
+.account-widget-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    flex-shrink: 0;
+}
+
+.account-widget-actions form {
+    margin: 0;
+}
+
+/* Widget Avatar */
+
+.account-widget-avatar {
+    width: 2.5rem;
+    height: 2.5rem;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 9999px;
+
+    background-color: #546a50;
+    color: #fff;
+
+    font-size: 0.875rem;
+    font-weight: 600;
+}

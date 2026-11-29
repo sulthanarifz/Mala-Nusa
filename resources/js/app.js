@@ -1,4 +1,5 @@
 import "./contact";
+import "./whatsapp";
 
 (function () {
     const navbar = document.getElementById("navbar");
@@ -51,27 +52,10 @@ import "./contact";
     updateNavbar();
 })();
 
-// RESPONSIVE NAVBAR
 document.addEventListener("DOMContentLoaded", function () {
     const btn = document.getElementById("mobileMenuBtn");
     const wrapper = document.getElementById("pillWrapper");
     const overlay = document.getElementById("navOverlay");
-
-    // if (btn && wrapper) {
-    //     btn.addEventListener('click', function (e) {
-    //         e.stopPropagation();
-    //         btn.classList.toggle('active');
-    //         wrapper.classList.toggle('is-open')
-    //     });
-
-    //     // Tutup menu jika pengguna mengklik area di luar menu
-    //     document.addEventListener('click', function (e) {
-    //         if (!btn.contains(e.target) && !dropdown.contains(e.target)) {
-    //             btn.classList.remove('active');
-    //             dropdown.classList.remove('is-open');
-    //         }
-    //     });
-    // }
 
     function toggleMenu() {
         const isOpen = wrapper.classList.toggle("is-open");
@@ -440,4 +424,34 @@ scheduleTabs.forEach((tab) => {
 
         targetPanel?.classList.add("is-active");
     });
+});
+
+let currentIndex = 0;
+
+const sliderTrack = document.getElementById("sliderTrack");
+
+const imageSlider = document.getElementById("imageSlider");
+const lightboxTrigger = document.getElementById("lightboxTrigger");
+const lightbox = document.getElementById("lightboxModal");
+const lightboxImage = document.getElementById("lightboxLoader");
+const slides = imageSlider.querySelectorAll(".slide");
+
+function updateSlider() {
+    sliderTrack.style.transform = `translateX(-${currentIndex * 100}%)`;
+
+    slides.forEach((slide, index) => {
+        slide.classList.toggle("active", index === currentIndex);
+    });
+}
+
+lightboxTrigger.addEventListener("click", () => {
+    const activeIndex = Number(imageSlider.dataset.activeIndex || 0);
+    const activeImage = slides[activeIndex].querySelector("img");
+
+    lightboxImage.src = activeImage.currentSrc || activeImage.src;
+    lightboxImage.alt = activeImage.alt;
+
+    lightbox.classList.add("active");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
 });

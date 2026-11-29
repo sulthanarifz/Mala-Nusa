@@ -1,26 +1,25 @@
-/* BASE NAVBAR (Kondisi Awal / Top Page) */
 .navbar {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    width: 100% !important;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
     padding: 20px 60px;
-    z-index: 9999 !important;
-    background-color: transparent; /* Transparan di awal */
+    z-index: 9999;
+    background-color: transparent;
     transition:
         background-color 0.3s ease,
         padding 0.3s ease,
-        box-shadow 0.3s ease !important;
+        box-shadow 0.3s ease;
 }
 
 .logo img {
     width: 60px;
     height: auto;
     max-width: none;
-    transition: 0.3s ease !important;
+    transition: 0.3s ease;
 }
 
 .navbar .nav-links {
@@ -38,24 +37,9 @@
     transition: color 0.3s ease;
 }
 
-.book-btn {
-    background: var(--color-primary);
-    border-radius: 10px;
-    color: white !important;
-}
-
-.book-btn:hover {
-    background-color: var(--color-primary-light) !important;
-    transform: translateY(0px);
-    transition:
-        transform 0.25s ease,
-        background-color 0.25s ease;
-}
-
-/* KONDISI SETELAH DI-SCROLL (.scrolled) */
 .navbar.scrolled {
-    background-color: #ffffff !important;
-    padding: 20px 60px !important;
+    background-color: #ffffff;
+    padding: 20px 60px;
     box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
 }
 
@@ -76,17 +60,31 @@
     border-radius: 10px;
 }
 
-.navbar-with-bg {
-    background: white;
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08) !important; /* Shadow halus */
+.book-btn {
+    all: unset;
+    cursor: pointer;
+    background: var(--color-primary);
+    padding: 8px 14px;
+    border-radius: 10px;
+    color: white;
+    font-size: 14px;
 }
 
-.navbar-with-bg > .logo {
-    color: var(--color-primary) !important;
+.book-btn:hover {
+    background-color: var(--color-primary-light);
+    transform: translateY(0px);
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease;
+}
+
+.navbar-with-bg {
+    background: white;
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
 }
 
 .navbar-with-bg > .nav-links a {
-    color: var(--color-primary); /* Link putih di awal */
+    color: var(--color-primary);
     text-decoration: none;
     font-size: 14px;
     padding: 8px 14px;
@@ -94,28 +92,26 @@
     transition: color 0.3s ease;
 }
 
-/* Default Hide Mobile Controls di Desktop */
 .mobile-nav-container {
     display: none;
 }
 
 @media screen and (max-width: 960px) {
-    /* Sembunyikan navbar desktop bawaan */
     .navbar {
-        position: relative;
         padding: 10px 10px;
-        background: transparent !important;
+        background: transparent;
         align-items: center;
-        box-shadow: 0 2px 20px rgba(0, 0, 0, 0) !important;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0);
     }
 
     .navbar-with-bg {
-        box-shadow: 0 2px 20px rgba(0, 0, 0, 0) !important;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0);
     }
 
     .navbar.scrolled {
-        background: transparent !important;
-        padding: 10px 10px !important;
+        box-shadow: 0 2px 20px rgba(0, 0, 0, 0);
+        background: transparent;
+        padding: 10px 10px;
     }
 
     .logo {
@@ -130,11 +126,11 @@
         width: 48px;
     }
 
-    .nav-links {
-        display: none !important;
+    .nav-links a,
+    .book-btn {
+        display: none;
     }
 
-    /* Tampilkan Mobile Container */
     .mobile-nav-container {
         display: block;
         position: relative;
@@ -146,20 +142,17 @@
         left: 0;
         width: 100vw;
         height: 100vh;
-        background-color: rgba(0, 0, 0, 0.2); /* Warna hitam transparan (40%) */
-        backdrop-filter: blur(
-            1px
-        ); /* Efek blur pada konten belakang (opsional) */
-        -webkit-backdrop-filter: blur(4px); /* Support Safari */
+        background-color: rgba(0, 0, 0, 0.2);
+        backdrop-filter: blur(1px);
+        -webkit-backdrop-filter: blur(4px);
         opacity: 0;
         visibility: hidden;
         transition:
             opacity 0.3s ease,
             visibility 0.3s ease;
-        z-index: 998; /* Berada di bawah pill-card-wrapper */
+        z-index: 998;
     }
 
-    /* Tampilkan Overlay saat Menu Terbuka */
     .nav-overlay.active {
         opacity: 1;
         visibility: visible;
@@ -178,12 +171,11 @@
         top: -27px;
     }
 
-    /* Pill Card (Gambar 2) */
+    /* Pill Card */
     .pill-box {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        /* padding: 6px; */
         padding: 0px;
         gap: 1px;
     }
@@ -225,7 +217,6 @@
         transform: translateY(5px);
     }
 
-    /* Transformasi ke 'X' saat class .active menyala (Gambar 3) */
     .hamburger-btn.active .line-1 {
         transform: rotate(45deg);
     }
@@ -236,7 +227,6 @@
         transform: rotate(-45deg);
     }
 
-    /* Tombol Order Oranye */
     .pill-book-btn {
         background-color: var(--color-primary);
         color: #ffffff;
@@ -253,7 +243,7 @@
         background-color: var(--color-primary-light);
     }
 
-    /* Card Dropdown Menu (Gambar 3) */
+    /* Card Dropdown Menu */
     .mobile-dropdown {
         display: grid;
         grid-template-rows: 0fr;
@@ -266,7 +256,7 @@
     }
 
     .pill-card-wrapper.is-open {
-        width: max-content; /* Lebar dropdown saat terbuka */
+        width: max-content; /* Dropdown Width */
         border-radius: 16px;
         box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
     }
@@ -306,7 +296,7 @@
     }
 }
 
-/* Animasi Smooth Dropdown */
+/* Dropdown Animation */
 @keyframes fadeInDown {
     from {
         opacity: 0;

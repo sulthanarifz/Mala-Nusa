@@ -1,29 +1,29 @@
-/* ==========================================
-   HERO IMPACT SECTION
-   ========================================== */
 .hero-impact {
     position: relative;
+    isolation: isolate;
     width: 100%;
-    min-height: 70vh; /* Tinggi hero section */
+    min-height: 70vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    /* Ganti path gambar berikut sesuai aset lokal kamu */
-    background-image: url("../../../public/images/first.jpg");
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-no-repeat;
+    overflow: hidden;
     padding: 120px 20px 60px;
 }
 
-/* Layer Overlay Gelap Tipis */
+.hero-impact-image {
+    position: absolute;
+    z-index: -2;
+    object-fit: cover;
+    object-position: center;
+}
+
 .hero-impact .hero-overlay {
     position: absolute;
     inset: 0;
     background: linear-gradient(
         180deg,
-        rgba(0, 0, 0, 0.4) 0%,
-        rgba(0, 0, 0, 0.25) 50%,
+        rgba(0, 0, 0, 0.45) 0%,
+        rgba(0, 0, 0, 0.5) 50%,
         rgba(0, 0, 0, 0.5) 100%
     );
     z-index: 1;
@@ -64,18 +64,14 @@
     letter-spacing: 0.3px;
 }
 
-/* Utility Class untuk Break Line Desktop */
 .desktop-only {
     display: block;
 }
 
-/* ==========================================
-   RESPONSIVE MOBILE VIEW (Screen <= 768px)
-   ========================================== */
 @media (max-width: 768px) {
     .hero-impact {
-        min-height: 70vh;
-        padding: 140px 24px 60px;
+        min-height: 50vh;
+        padding: 120px 24px 80px;
     }
 
     .hero-impact .hero-title {
@@ -89,7 +85,7 @@
     }
 
     .desktop-only {
-        display: inline; /* Matikan breakline kaku di layar hp */
+        display: none;
     }
 }
 
@@ -101,7 +97,6 @@
     padding: 80px 24px;
 }
 
-/* Header Container */
 .mechanism-header {
     margin-bottom: 40px;
 }
@@ -226,16 +221,41 @@
         gap: 20px;
     }
 
+    .mechanism-header {
+        margin-bottom: 20px;
+    }
+
+    .mechanism-tag {
+        font-size: 14px;
+    }
+
     .mechanism-section {
-        padding: 50px 20px;
+        padding: 30px 20px;
     }
 
     .mechanism-title {
-        font-size: 28px;
+        font-size: 22px;
+    }
+
+    .mechanism-subtitle {
+        font-size: 12px;
     }
 
     .mechanism-card {
-        padding: 28px 24px;
+        padding: 18px 18px;
+    }
+
+    .card-icon-box {
+        margin-bottom: -8px;
+    }
+
+    .card-title {
+        font-size: 16px;
+        margin-bottom: 8px;
+    }
+
+    .card-desc {
+        font-size: 12px;
     }
 }
 
@@ -246,7 +266,6 @@
     padding: 0px 24px 80px 24px;
 }
 
-/* Header */
 .section-header {
     margin-bottom: 40px;
 }
@@ -329,7 +348,7 @@
         transform 0.2s ease;
 }
 
-.btn-follow:hover {
+.notice-btn-follow:hover {
     background-color: #425341;
     transform: translateY(-2px);
 }
@@ -440,15 +459,13 @@
     border-top-right-radius: 12px;
 }
 
-/* ==========================================
-       SCROLL ANIMATION CLASSES
-       ========================================== */
+/* Scroll Animation */
 .animate-scroll {
     opacity: 0;
     transform: translateY(36px);
     transition:
-        opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        opacity 2s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 2s cubic-bezier(0.16, 1, 0.3, 1);
     will-change: opacity, transform;
 }
 
@@ -457,12 +474,46 @@
     transform: translateY(0);
 }
 
-/* ==========================================
-       RESPONSIVE MOBILE VIEW
-       ========================================== */
-@media (max-width: 768px) {
+@media (max-width: 900px) {
+    .section-tag {
+        font-size: 16px;
+    }
+
+    .section-title {
+        font-size: 24px;
+        letter-spacing: -0.5px;
+    }
+
+    .notice-banner {
+        padding: 20px 24px;
+        margin-bottom: 24px;
+        margin-top: -16px;
+    }
+
+    .notice-header {
+        gap: 10px;
+        font-size: 14px;
+        margin-bottom: 12px;
+    }
+
+    .notice-header svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+    }
+
+    .notice-body {
+        gap: 12px;
+    }
+
+    .notice-text {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 900px) {
     .field-stories-section {
-        padding: 50px 20px;
+        padding: 10px 20px 40px;
     }
 
     .story-card {
@@ -493,7 +544,11 @@
     }
 
     .story-title {
-        font-size: 18px;
+        font-size: 16px;
+    }
+
+    .story-excerpt {
+        font-size: 12px;
     }
 
     .story-card.reverse .status-badge {
@@ -502,9 +557,12 @@
         border-top-right-radius: 0;
         border-top-left-radius: 12px;
     }
+
+    .status-badge {
+        font-size: 13px;
+    }
 }
 
-/* Full-Width Section Base */
 .cta-impact-section {
     width: 100%;
     background-color: #2d3b2d; /* Deep Sage Green Mala Nusa */
@@ -590,10 +648,9 @@
     min-width: 280px;
 }
 
-/* Buttons Style */
 .cta-impact-btn-full-primary {
     background-color: #ffffff;
-    color: #2d3b2d !important;
+    color: #2d3b2d;
     font-size: 14px;
     font-weight: 700;
     letter-spacing: 0.5px;
@@ -604,7 +661,7 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 12px;
+    gap: 8px;
     transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 }
@@ -617,7 +674,7 @@
 
 .cta-impact-btn-full-secondary {
     background-color: rgba(255, 255, 255, 0.08);
-    color: #ffffff !important;
+    color: #ffffff;
     border: 1px solid rgba(255, 255, 255, 0.25);
     font-size: 14px;
     font-weight: 600;
@@ -639,12 +696,20 @@
     transform: translateY(-2px);
 }
 
-/* ==========================================
-       RESPONSIVE MOBILE VIEW
-       ========================================== */
+.ic-wa-impact {
+    height: 20px;
+}
+
+.ic-arrow-impact {
+    position: relative;
+    fill: currentColor;
+    top: 1.5px;
+    height: 20px;
+}
+
 @media (max-width: 900px) {
     .cta-impact-section {
-        padding: 70px 0;
+        padding: 40px 0;
     }
 
     .cta-impact-inner-container {
@@ -664,11 +729,36 @@
 
     .cta-impact-right-actions {
         width: 100%;
-        min-width: unset;
     }
 
     .btn-full-primary,
     .btn-full-secondary {
         width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .cta-impact-btn-full-primary {
+        /* width: max-content; */
+        font-size: 12px;
+        font-weight: 600;
+        padding: 14px 28px;
+    }
+
+    .cta-impact-btn-full-secondary {
+        /* width: max-content; */
+        font-size: 12px;
+        font-weight: 600;
+        padding: 14px 28px;
+    }
+
+    .ic-arrow-impact {
+        /* margin-left: -5px; */
+        height: 16px;
+        top: 0.8px;
+    }
+
+    .ic-wa-impact {
+        height: 16px;
     }
 }

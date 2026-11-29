@@ -39,22 +39,30 @@ const successNotificationMessage = document.getElementById(
 const errorNotification = document.getElementById("errorNotification");
 const errorNotificationList = document.getElementById("errorNotificationList");
 
+const notificationTimers = new Map();
+
 function showSuccessNotification(message) {
+    hideAllNotifications(successNotification);
+
     if (!successNotification) return;
 
     successNotificationMessage.textContent = message;
 
     successNotification.classList.remove("hidden", "is-hiding");
 
-    setTimeout(() => {
-        hideNotification(successNotification);
-    }, 4000);
+    // setTimeout(() => {
+    //     hideNotification(successNotification);
+    // }, 4000);
+
+    resetNotificationTimer(successNotification);
 }
 
 function showErrorNotification(errors) {
+    hideAllNotifications(errorNotification);
+
     if (!errorNotification || !errorNotificationList) return;
 
-    errorNotificationList.innerHTML = "";
+    errorNotificationList.replaceChildren();
 
     Object.values(errors)
         .flat()
@@ -67,6 +75,19 @@ function showErrorNotification(errors) {
         });
 
     errorNotification.classList.remove("hidden", "is-hiding");
+
+    resetNotificationTimer(errorNotification);
+}
+
+function hideAllNotifications(except = null) {
+    [successNotification, errorNotification].forEach((notification) => {
+        if (
+            notification !== except &&
+            !notification.classList.contains("hidden")
+        ) {
+            hideNotification(notification);
+        }
+    });
 }
 
 function hideNotification(notification) {
@@ -76,6 +97,21 @@ function hideNotification(notification) {
         notification.classList.add("hidden");
         notification.classList.remove("is-hiding");
     }, 250);
+}
+
+function resetNotificationTimer(notification, duration = 5000) {
+    const existingTimer = notificationTimers.get(notification);
+
+    if (existingTimer) {
+        clearTimeout(existingTimer);
+    }
+
+    const newTimer = setTimeout(() => {
+        hideNotification(notification);
+        notificationTimers.delete(notification);
+    }, duration);
+
+    notificationTimers.set(notification, newTimer);
 }
 
 document.querySelectorAll(".notification-close").forEach((button) => {
@@ -247,7 +283,24 @@ document.addEventListener("DOMContentLoaded", () => {
                 },
             });
 
-            const data = await response.json();
+            const contentType = response.headers.get("content-type");
+
+            // if (!contentType?.includes("application/json")) {
+            //     const text = await response.text();
+
+            //     console.error("Server returned non-JSON response:");
+            //     console.error(text);
+
+            //     throw new Error(`Server error (${response.status})`);
+            // }
+
+            let data = {};
+
+            if (contentType?.includes("application/json")) {
+                data = await response.json();
+            }
+
+            // const data = await response.json();
 
             if (response.status === 422) {
                 console.log(data.errors);
@@ -256,12 +309,21 @@ document.addEventListener("DOMContentLoaded", () => {
                 return;
             }
 
-            // ERROR LAIN
+            if (response.status === 429) {
+                showErrorNotification({
+                    general: [
+                        "Too many requests. Please wait a moment and try again.",
+                    ],
+                });
+
+                return;
+            }
+
             if (!response.ok) {
                 showErrorNotification({
                     general: [
                         data.message ??
-                            "Something went wrong. Please try again.",
+                            `Request failed with status ${response.status}`,
                     ],
                 });
 

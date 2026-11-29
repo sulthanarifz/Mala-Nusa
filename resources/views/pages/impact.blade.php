@@ -5,11 +5,16 @@
 @section('content')
 
 <section class="hero-impact">
-    <!-- Dark overlay untuk keterbacaan teks -->
+  
+    <img class="hero-impact-image" 
+    src="{{ asset('images/third.jpg') }}"
+    width="1920"
+    height="1080"
+    fetchpriority="high" />
+
     <div class="hero-overlay"></div>
     
-    <!-- Hero Content -->
-    <div class="hero-content">
+    <div class="hero-content animate-scroll">
         <h1 class="hero-title">Warloka, after you leave</h1>
         <p class="hero-description">
             Every visit plants something real a seedling, a story, <br class="desktop-only">
@@ -21,7 +26,6 @@
 
 <section class="mechanism-section">
     
-    <!-- Section Header -->
     <div class="mechanism-header animate-scroll">
       <span class="mechanism-tag">HOW A VISIT WORKS</span>
       <h2 class="mechanism-title">Your booking is the mechanism</h2>
@@ -116,7 +120,7 @@
             <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
             <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
           </svg>
-          FOLLOW US
+          Follow Us
         </a>
       </div>
     </div>
@@ -124,51 +128,25 @@
     <!-- Story Cards Stream -->
     <div class="story-cards-list">
 
-      <!-- Card 1 -->
-      <article class="story-card animate-scroll">
+      @foreach ($stories as $story)
+      <article class="story-card {{ $loop->even ? 'reverse' : '' }} animate-scroll">
         <div class="story-card-image">
-          <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=800&auto=format&fit=crop" alt="Mangrove Planting">
+            <img 
+            src="{{ Storage::url($story->image) }}" 
+            alt="{{ $story->title }}">
         </div>
         <div class="story-card-content">
-          <span class="story-tag">FIELD STORY</span>
-          <h3 class="story-title">The morning we planted 40 seedlings before breakfast</h3>
+          <span class="story-tag">{{ $story->type }}</span>
+          <h3 class="story-title">{{ $story->title }}</h3>
           <p class="story-excerpt">
-            It was low tide. The guide had been at the shoreline since dawn, marking the spots. By the time the guests arrived, the mud was already warm...
+            {{ $story->short_description }}
           </p>
-          <div class="status-badge">Coming · May 2026</div>
+          @if ($story->coming_date)
+            <div class="status-badge">Coming · {{ $story->coming_date->format('M Y') }}</div>
+          @endif
         </div>
       </article>
-
-      <!-- Card 2 (Reversed Image Position) -->
-      <article class="story-card reverse animate-scroll">
-        <div class="story-card-image">
-          <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?q=80&w=800&auto=format&fit=crop" alt="Local Women Cooking">
-        </div>
-        <div class="story-card-content">
-          <span class="story-tag">COMMUNITY PROFILE</span>
-          <h3 class="story-title">Meet the women who cook every meal in Warloka</h3>
-          <p class="story-excerpt">
-            The village UMKM collective has been feeding this coastline for years. When guests arrive, they're not catering they're hosting.
-          </p>
-          <div class="status-badge">Coming · May 2026</div>
-        </div>
-      </article>
-
-      <!-- Card 3 -->
-      <article class="story-card animate-scroll">
-        <div class="story-card-image">
-          <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800&auto=format&fit=crop" alt="Warloka Coastline">
-        </div>
-        <div class="story-card-content">
-          <span class="story-tag">INITIATIVE SPOTLIGHT</span>
-          <h3 class="story-title">Restoring the coastline, one tide at a time</h3>
-          <p class="story-excerpt">
-            The mangrove line at Warloka was once twice as thick. The community is working to bring it back one planting session, one guest group at a time.
-          </p>
-          <div class="status-badge">Coming · May 2026</div>
-        </div>
-      </article>
-
+      @endforeach
     </div>
 
   </section>
@@ -191,16 +169,11 @@
       <div class="cta-impact-right-actions">
         <a href="{{ route('explore') }}" class="cta-impact-btn-full-primary">
           Explore Experiences
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
+          @include('icons.ic_arrow', ['class' => 'ic-arrow-impact'])
         </a>
 
-        <a href="https://wa.me/YOUR_NUMBER_HERE" class="cta-impact-btn-full-secondary" target="_blank">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
-          </svg>
+        <a href="#" class="cta-impact-btn-full-secondary" data-whatsapp-type="impact">
+          @include('icons.ic-wa', ['class' => 'ic-wa-impact'])
           Ask via WhatsApp
         </a>
       </div>
