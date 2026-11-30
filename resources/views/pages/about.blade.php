@@ -64,7 +64,7 @@
 
         <article class="team-card animate-scroll">
           <div class="team-image-wrapper">
-            <img src="https://img.magnific.com/free-photo/handsome-bearded-guy-posing-against-white-wall_273609-20597.jpg?semt=ais_hybrid&w=740&q=80" alt="Haris - Founder & Managing Director">
+            <img src="{{ asset('images/team profil/haris_profil.png') }}" alt="Haris - Founder & Managing Director">
           </div>
           <div class="team-content">
             <h3 class="team-name">Haris</h3>
@@ -77,7 +77,7 @@
 
         <article class="team-card animate-scroll">
           <div class="team-image-wrapper">
-            <img src="https://img.magnific.com/free-photo/handsome-bearded-guy-posing-against-white-wall_273609-20597.jpg?semt=ais_hybrid&w=740&q=80" alt="Arie - Program & Experience Lead">
+            <img src="{{ asset('images/team profil/arie_profil.png') }}" alt="Arie - Program & Experience Lead">
           </div>
           <div class="team-content">
             <h3 class="team-name">Arie</h3>
@@ -90,7 +90,7 @@
 
         <article class="team-card animate-scroll">
           <div class="team-image-wrapper">
-            <img src="https://img.magnific.com/free-photo/handsome-bearded-guy-posing-against-white-wall_273609-20597.jpg?semt=ais_hybrid&w=740&q=80" alt="Abizar - Digital & Conservation Lead">
+            <img src="{{ asset('images/team profil/abi_profil.png') }}" alt="Abizar - Digital & Conservation Lead">
           </div>
           <div class="team-content">
             <h3 class="team-name">Abizar</h3>
